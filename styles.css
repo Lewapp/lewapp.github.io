@@ -1,6 +1,6 @@
 @font-face {
     font-family: Poppins;
-    src: url(Poppins-Medium.ttf);
+    src: url(Assets/Poppins-Medium.ttf);
 }
 
 :root {
@@ -27,4 +27,57 @@ body {
 a {
     color: var(--link-colour);
     text-decoration: none;
+}
+
+/* NAVBAR */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 50px;
+    height: 50px;
+}
+
+nav .left a {
+    color:var(--text-colour);
+    font-size: 22px;
+    font-weight: 600;
+}
+
+nav .right a {
+    color:var(--text-colour);
+    margin: 0 10px;
+}
+
+nav .right a:last-child {
+    color: var(--background-colour);
+    background-color: var(--text-colour);
+    padding: 5px 15px;
+    border-radius: 5px;
+}
+
+nav .right span {
+    margin-left: 5px;
+}
+
+@media (max-width: 600px) {
+    /* NAVBAR */
+    nav {
+        padding: 0 20px;
+    }
+
+    nav .right a {
+        font-size: 22px;
+    }
+
+    nav .right a:last-child {
+        color: var(--text-colour);
+        background-color: transparent;
+        padding: 0;
+    }
+
+    nav .right a span {
+        display: none;
+
+    }
 }
