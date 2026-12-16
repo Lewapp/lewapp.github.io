@@ -1,0 +1,8 @@
+@font-face {
+    font-family: Poppins;
+    src: url(Poppins-Medium.ttf);
+}
+
+h1 {
+    font-family: "Poppins";
+}
