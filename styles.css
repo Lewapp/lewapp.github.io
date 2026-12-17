@@ -32,7 +32,11 @@ a {
 
 /* NAVBAR */
 nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
     display: flex;
+    
     background-color: var(--nav-colour);
     justify-content: left;
     align-items: center;
@@ -123,12 +127,13 @@ nav .left span {
 
 .skills-section h2 {
     text-align: center;
-    font-size: 20px;
+    font-size: 30px;
+    margin-bottom: 10px;
 }
 
 .skills-section .cells {
     display: flex;
-    justify-content: left;
+    justify-content: center;
     flex-wrap: wrap;
     padding: 0px;
     margin: 0px;
@@ -154,7 +159,7 @@ nav .left span {
 }
 
 
-@media (max-width: 1065px) {
+@media (max-width: 1200px) {
     /* NAVBAR */
     nav {
         padding: 0 20px;
@@ -178,12 +183,11 @@ nav .left span {
     }
 }
 
-@media (max-width: 910px) {
+@media (max-width: 990px) {
     /* NAVBAR */
     nav .right a {
         font-size: 22px;
     }
-
 
     nav .right a span {
         display: none;
@@ -196,13 +200,18 @@ nav .left span {
     }
 }
 
-@media (max-width: 540px) {
+@media (max-width: 580px) {
     /* NAVBAR */
     nav {
         flex-direction: column;
+        height: 85px;
     }
 
     nav {
         padding-top: 10px;
+    }
+
+    nav .right a {
+        font-size: 18px;
     }
 }
