@@ -7,6 +7,7 @@
     --text-colour: #1e201a;
     --link-colour: #4a76ee;
     --background-colour: #eeeff1;
+    --nav-colour: #aa5050;
 }
 
 * {
@@ -32,21 +33,27 @@ a {
 /* NAVBAR */
 nav {
     display: flex;
-    justify-content: space-between;
+    background-color: var(--nav-colour);
+    justify-content: left;
     align-items: center;
     padding: 0 50px;
-    height: 50px;
+    height: 75px;
+}
+
+nav .left {
+    margin-right: 20px;
 }
 
 nav .left a {
     color:var(--text-colour);
-    font-size: 22px;
+    font-size: 32px;
     font-weight: 600;
 }
 
 nav .right a {
     color:var(--text-colour);
     margin: 0 10px;
+    transition: .1s;
 }
 
 nav .right a:last-child {
@@ -56,12 +63,21 @@ nav .right a:last-child {
     border-radius: 5px;
 }
 
-nav .right span {
-    margin-left: 5px;
+nav .right a:hover {
+    color: var(--background-colour);
+    background-color: var(--nav-colour);;
+    border-radius: 5px;
+    margin-right: 10px;
+    margin-bottom: 10px;
 }
 
-/* SECTION 1: Hero */
-.hero-section {
+
+nav .left span {
+    margin-right: 5px;
+}
+
+/* SECTION 1: About */
+.about-section {
     display: block;
     align-items: center;
     padding: 0 50px;
@@ -69,15 +85,15 @@ nav .right span {
     margin: 50px 0;
 }
 
-.hero-section .text h2 {
+.about-section .text h2 {
     font-size: 45px;
 }
 
-.hero-section .text .links {
+.about-section .text .links {
     margin-top: 25px;
 }
 
-.hero-section .text .links a {
+.about-section .text .links a {
     display: inline-block;
     padding: 5px 10px;
     border:  2px solid var(--link-colour);
@@ -87,7 +103,7 @@ nav .right span {
     transition: .1s;
 }
 
-.hero-section .text .links a:hover {
+.about-section .text .links a:hover {
     color: var(--text-colour);
     border: 2px solid var(--text-colour);
 }
@@ -99,7 +115,7 @@ nav .right span {
     }
 }
 
-/* SECTION 1: Skills */
+/* SECTION 3: Skills */
 .skills-section {
     padding:0 50px;
     margin-bottom: 100px;
@@ -107,12 +123,12 @@ nav .right span {
 
 .skills-section h2 {
     text-align: center;
-    font-size: 35px;
+    font-size: 20px;
 }
 
 .skills-section .cells {
     display: flex;
-    justify-content: center;
+    justify-content: left;
     flex-wrap: wrap;
     padding: 0px;
     margin: 0px;
@@ -129,8 +145,8 @@ nav .right span {
 }
 
 .skills-section .cells .cell img {
-    width: 64px;
-    height: 64px;
+    width: 32px;
+    height: 32px;
 }
 
 .skills-section .cells .cell span {
@@ -138,23 +154,17 @@ nav .right span {
 }
 
 
-@media (max-width: 600px) {
+@media (max-width: 1065px) {
     /* NAVBAR */
     nav {
         padding: 0 20px;
     }
 
-    nav .right a {
+    nav .left a {
         font-size: 22px;
     }
 
-    nav .right a:last-child {
-        color: var(--text-colour);
-        background-color: transparent;
-        padding: 0;
-    }
-
-    nav .right a span {
+    nav .left a span {
         display: none;
     }
 
@@ -165,5 +175,34 @@ nav .right span {
 
     .hero-section .text h2 {
         font-size: 30px;
+    }
+}
+
+@media (max-width: 910px) {
+    /* NAVBAR */
+    nav .right a {
+        font-size: 22px;
+    }
+
+
+    nav .right a span {
+        display: none;
+    }
+
+    nav .right a:last-child {
+        color: var(--text-colour);
+        background-color: transparent;
+        padding: 0;
+    }
+}
+
+@media (max-width: 540px) {
+    /* NAVBAR */
+    nav {
+        flex-direction: column;
+    }
+
+    nav {
+        padding-top: 10px;
     }
 }
