@@ -7,7 +7,7 @@
     --text-colour: #1e201a;
     --link-colour: #4a76ee;
     --background-colour: #eeeff1;
-    --nav-colour: #aa5050;
+    --nav-colour: rgba(195, 80, 80, 0.9);
 }
 
 * {
@@ -36,6 +36,7 @@ nav {
     top: 0;
     width: 100%;
     display: flex;
+    z-index: 10;
     
     background-color: var(--nav-colour);
     justify-content: left;
@@ -56,7 +57,8 @@ nav .left a {
 
 nav .right a {
     color:var(--text-colour);
-    margin: 0 10px;
+    padding: 5px 10px;
+    margin: 0px 5px;
     transition: .1s;
 }
 
@@ -71,8 +73,6 @@ nav .right a:hover {
     color: var(--background-colour);
     background-color: var(--nav-colour);;
     border-radius: 5px;
-    margin-right: 10px;
-    margin-bottom: 10px;
 }
 
 
@@ -80,13 +80,86 @@ nav .left span {
     margin-right: 5px;
 }
 
-/* SECTION 1: About */
+/* SECTION 0: Banner */
+.banner-section {
+    display: block;
+    margin: 100px 0px;
+}
+
+/* SECTION 1: Projects */
+.project-section {
+    display: block;
+    align-items: center;
+    padding: 0 50px;
+    margin: 100px 0;
+}
+
+.project-section .tiles {
+    display: flex;
+    justify-content: space-evenly;
+    flex-wrap: wrap;
+    row-gap: 3em;
+
+}
+
+.project-section .tiles .tile {
+    position: relative;
+    width: 400px;
+    height: 400px;
+    transition: 0.3s;
+}
+
+.project-section .tiles .tile:hover {
+    scale: 105%;
+}
+
+.project-section .tiles .tile video {
+    border-radius: 10%;
+    width: 100%;
+    height: 100%;
+    filter:brightness(70%)
+}
+
+.project-section .tiles .tile .tile-text {
+    position: absolute;
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    inset: 0;
+    z-index: 1;
+    padding: 24px;
+}
+
+.project-section .tiles .tile .tile-text a {
+    display: block;
+    color: var(--background-colour);
+    width: 100%;
+    text-align: center;
+    transform: translateY(30%);
+    transition: transform 0.3s ease;
+}
+
+.project-section .tiles .tile:hover .tile-text a {
+    transform: translateY(10%);
+    transition: transform 0.3s ease;
+}
+
+.project-section .tiles .tile .tile-text p {
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.project-section .tiles .tile:hover .tile-text p {
+    opacity: 1;
+    transition: opacity 0.3s ease;
+}
+
+/* SECTION 2: About */
 .about-section {
     display: block;
     align-items: center;
     padding: 0 50px;
-    margin-bottom: 100px;
-    margin: 50px 0;
+    margin: 100px 0;
 }
 
 .about-section .text h2 {
@@ -173,6 +246,10 @@ nav .left span {
         display: none;
     }
 
+    nav .right a {
+        padding: 5px 5px;
+    }
+
     /* SECTION 1: Hero */
     .hero-section {
         padding: 0 20px;
@@ -183,7 +260,7 @@ nav .left span {
     }
 }
 
-@media (max-width: 990px) {
+@media (max-width: 980px) {
     /* NAVBAR */
     nav .right a {
         font-size: 22px;
@@ -200,7 +277,7 @@ nav .left span {
     }
 }
 
-@media (max-width: 580px) {
+@media (max-width: 700px) {
     /* NAVBAR */
     nav {
         flex-direction: column;
