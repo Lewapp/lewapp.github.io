@@ -75,6 +75,9 @@ nav .right a:hover {
     border-radius: 5px;
 }
 
+nav .right span {
+    color: var(--text-colour);
+}
 
 nav .left span {
     margin-right: 5px;
@@ -333,6 +336,7 @@ nav .left span {
     .project-section .tiles .tile {
         height: 165px;
         width: 165px;
+        margin: 0 2px;
     }
 
     .project-section .tiles .tile .tile-text h2 {
