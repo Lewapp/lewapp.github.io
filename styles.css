@@ -331,8 +331,8 @@ nav .left span {
 
     /* SECTION 1: Projects */
     .project-section .tiles .tile {
-        height: 180px;
-        width: 180px;
+        height: 165px;
+        width: 165px;
     }
 
     .project-section .tiles .tile .tile-text h2 {
@@ -340,6 +340,6 @@ nav .left span {
     }
 
     .project-section .tiles .tile .tile-text p {
-        font-size: 8px;
+        font-size: 7px;
     }
 }
