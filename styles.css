@@ -7,6 +7,7 @@
     --text-colour: #1e201a;
     --link-colour: #4a76ee;
     --background-colour: #eeeff1;
+    --titlebar-colour: #bc6161;
     --nav-colour: rgba(195, 80, 80, 0.9);
 }
 
@@ -28,6 +29,16 @@ body {
 a {
     color: var(--link-colour);
     text-decoration: none;
+}
+
+.text h2 {
+    background-color: var(--titlebar-colour);
+    display: block;
+    text-align: center;
+    padding: 20px 0;
+    margin: 20px 0;
+    font-size: 35px;
+    border-radius: 50px;
 }
 
 /* NAVBAR */
@@ -89,7 +100,7 @@ nav .left span {
 .project-section {
     display: block;
     align-items: center;
-    padding: 0 40px;
+    padding: 0 50px;
     margin: 100px 0;
 }
 
@@ -157,13 +168,8 @@ nav .left span {
 /* SECTION 2: About */
 .about-section {
     display: block;
-    align-items: center;
     padding: 0 50px;
     margin: 100px 0;
-}
-
-.about-section .text h2 {
-    font-size: 45px;
 }
 
 .about-section .text .links {
@@ -185,31 +191,17 @@ nav .left span {
     border: 2px solid var(--text-colour);
 }
 
-@media (max-width: 850px) {
-    /* SECTION 1: Hero */
-    .hero-section .text h2 {
-        font-size: 35px;
-    }
-}
-
 /* SECTION 3: Skills */
 .skills-section {
-    padding:0 50px;
-    margin-bottom: 100px;
-}
-
-.skills-section h2 {
-    text-align: center;
-    font-size: 30px;
-    margin-bottom: 10px;
+    display: block;
+    padding: 0 50px;
+    margin: 100px 0;
 }
 
 .skills-section .cells {
     display: flex;
     justify-content: center;
     flex-wrap: wrap;
-    padding: 0px;
-    margin: 0px;
 }
 
 .skills-section .cells .cell {
@@ -233,6 +225,10 @@ nav .left span {
 
 
 @media (max-width: 1200px) {
+    .text h2 {
+        font-size: 22px;
+    }  
+    
     /* NAVBAR */
     nav {
         padding: 0 20px;
@@ -280,13 +276,9 @@ nav .left span {
     .about-section {
         padding: 0 20px;
     }
-
-    .about-section .text h2 {
-        font-size: 30px;
-    }
 }
 
-@media (max-width: 980px) {
+@media (max-width: 980px) {  
     /* NAVBAR */
     nav .right a {
         font-size: 22px;
@@ -321,7 +313,11 @@ nav .left span {
     }
 }
 
-@media (max-width: 700px) {
+@media (max-width: 700px) {   
+    .text h2 {
+        font-size: 18px;
+    }    
+
     /* NAVBAR */
     nav {
         flex-direction: column;
