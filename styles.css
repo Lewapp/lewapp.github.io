@@ -107,6 +107,7 @@ nav .left span {
     width: 400px;
     height: 400px;
     transition: 0.3s;
+    margin: 0 5px;
 }
 
 .project-section .tiles .tile:hover {
@@ -250,12 +251,30 @@ nav .left span {
         padding: 5px 5px;
     }
 
-    /* SECTION 1: Hero */
-    .hero-section {
+    /* SECTION 1: Projects */
+    .project-section .tiles .tile {
+        height: 280px;
+        width: 280px;
+    }
+
+    .project-section .tiles .tile .tile-text a {
+        transform: translateY(40%);
+    }
+
+    .project-section .tiles .tile .tile-text h2 {
+        font-size: 20px;
+    }
+
+    .project-section .tiles .tile .tile-text p {
+        font-size: 13px;
+    }
+
+    /* SECTION 2: About */
+    .about-section {
         padding: 0 20px;
     }
 
-    .hero-section .text h2 {
+    .about-section .text h2 {
         font-size: 30px;
     }
 }
@@ -275,6 +294,24 @@ nav .left span {
         background-color: transparent;
         padding: 0;
     }
+
+    /* SECTION 1: Projects */
+    .project-section .tiles .tile {
+        height: 220px;
+        width: 220px;
+    }
+
+    .project-section .tiles .tile .tile-text a {
+        transform: translateY(45%);
+    }
+
+    .project-section .tiles .tile .tile-text h2 {
+        font-size: 18px;
+    }
+
+    .project-section .tiles .tile .tile-text p {
+        font-size: 11px;
+    }
 }
 
 @media (max-width: 700px) {
@@ -290,5 +327,19 @@ nav .left span {
 
     nav .right a {
         font-size: 18px;
+    }
+
+    /* SECTION 1: Projects */
+    .project-section .tiles .tile {
+        height: 180px;
+        width: 180px;
+    }
+
+    .project-section .tiles .tile .tile-text h2 {
+        font-size: 16px;
+    }
+
+    .project-section .tiles .tile .tile-text p {
+        font-size: 8px;
     }
 }
