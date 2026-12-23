@@ -4,9 +4,9 @@
 }
 
 :root {
-    --text-colour: #1e201a;
+    --text-colour: #ffffff;
     --link-colour: #4a76ee;
-    --background-colour: #eeeff1;
+    --background-colour: #050505;
     --titlebar-colour: #bc6161;
     --nav-colour: rgba(195, 80, 80, 0.9);
 }
@@ -22,6 +22,13 @@ html {
 }
 
 body {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+
     font-family: 'Poppins', sans-serif;
     background-color: var(--background-colour);
 }
@@ -39,6 +46,66 @@ a {
     margin: 20px 0;
     font-size: 35px;
     border-radius: 50px;
+}
+
+/* BACKGROUND */
+.background {
+    z-index: -1;
+    position: fixed;
+    width: 100%;
+    height: 100%;
+}
+
+@keyframes cube {
+    0% {
+        transform: rotateX(-30deg) rotateY(0deg);
+    }
+    100% {
+        transform: rotateX(-30deg) rotateY(360deg);
+    }
+}
+
+.background .cube {
+    position: absolute;
+    width: var(--size);
+    height: var(--size);
+    top: var(--y);
+    left: var(--x);
+    animation: cube var(--duration, 4s) linear infinite;
+    scale: var(--scale);
+
+}
+
+.background div {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+}
+
+.background div.top {
+    position: absolute;
+    background: #222;  
+    transform: rotateX(90deg) translateZ(calc(var(--size) / 2)); 
+}
+
+.background div .top::before {
+    content: '';
+    position: absolute;
+    width: var(--size);
+    height: var(--size);
+    background: var(--colour);
+    transform: translateZ(calc(-1.26 * var(--size)));
+    filter: blur(20px);
+    box-shadow: 0 0 120px var(--colour);
+}
+
+.background div span {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(#151515, var(--colour));
+    transform: rotateY(calc(90deg * var(--i))) translateZ(calc(var(--size) / 2));
 }
 
 /* NAVBAR */
@@ -93,11 +160,12 @@ nav .left span {
 /* SECTION 0: Banner */
 .banner-section {
     display: block;
-    margin: 100px 0px;
+    margin: 1000px 0px;
 }
 
 /* SECTION 1: Projects */
 .project-section {
+    color: var(--text-colour);
     display: block;
     align-items: center;
     padding: 0 50px;
@@ -143,7 +211,7 @@ nav .left span {
 
 .project-section .tiles .tile .tile-text a {
     display: block;
-    color: var(--background-colour);
+    color: var(--text-colour);
     width: 100%;
     text-align: center;
     transform: translateY(30%);
@@ -167,6 +235,7 @@ nav .left span {
 
 /* SECTION 2: About */
 .about-section {
+    color: var(--text-colour);
     display: block;
     padding: 0 50px;
     margin: 100px 0;
@@ -174,6 +243,7 @@ nav .left span {
 
 /* SECTION 3: Skills */
 .skills-section {
+    color: var(--text-colour);
     display: block;
     padding: 0 50px;
     margin: 100px 0;
@@ -302,7 +372,12 @@ nav .left span {
 @media (max-width: 700px) {   
     .text h2 {
         font-size: 18px;
-    }    
+    }   
+    
+    /* BACKGROUND */
+    .background .cube {
+        scale: calc(var(--scale) * 0.4);
+    }
 
     /* NAVBAR */
     nav {
