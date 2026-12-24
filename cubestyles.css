@@ -108,6 +108,9 @@ body {
     transform: translate3d(0, 20px, calc(var(--size) / 2 + 100px));
     transition: scale 1.2s ease;
 }
+.background > .cubeArea:first-of-type .cube-label {
+    opacity: 0;
+}
 @media (max-width: 800px) {
     .background .labels .cube-label {
         font-size: 16px;
@@ -137,11 +140,6 @@ body {
 @media (max-width: 800px) {
     .background .labels .cube-start {
         font-size: 12px;
-    }
-}
-@media (max-width: 500px) {
-    .background .labels .cube-start {
-        font-size: 8px;
     }
 }
 @keyframes showstart {
