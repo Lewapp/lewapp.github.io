@@ -8,234 +8,115 @@
     <link rel="stylesheet" href="Assets/fontawesome/css/brands.css">
     <link rel="stylesheet" href="Assets/fontawesome/css/regular.css">
     <link rel="stylesheet" href="Assets/fontawesome/css/solid.css">
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="cubestyles.css">
+
+    <script src="script.js" defer></script>
 
     <title>Portfolio</title>
 </head>
 <body>
-    <!-- NAVBAR -->
-    <nav>
-        <div class="left">
-            <a href="/">Lewis Mitchell</a>
-        </div>
-        <div class="right">
-            <a href="#projects">
-                <i class="fa-solid fa-diagram-project"></i>
-                <span>Projects</span>
-            </a>
-            <a href="#about">
-                <i class="fa-solid fa-user"></i>
-                <span>About Me</span>
-            </a>
-            <a href="#skills">
-                <i class="fa-solid fa-code"></i>
-                <span>Skills</span>
-            </a>
-            <span>|</span>
-            <a href="https://github.com/Lewapp" target="_blank" rel="noopener noreferrer">
-                <i class="fa-brands fa-github"></i>
-                <span>GitHub</span>
-            </a>
-            <a href="https://lewapp.itch.io/" target="_blank" rel="noopener noreferrer">
-                <i class="fa-brands fa-itch-io"></i>
-                <span>Itch.io</span>
-            <a href="mailto:lew15business@protonmail.com">
-                <i class="fa-solid fa-envelope"></i>
-                <span>Contact</span>
-            </a>
-        </div>
-
-    </nav>
-
-    <main>
-        <!-- BACKGROUND -->
-        <div class="background">
-            <div class="cube" style="--x: 5%; --y: 15%; --colour: rgb(255, 0, 0); --duration: 4s; --size: 100px">
+    <!-- BACKGROUND -->
+    <div class="background">
+        <div class="cubeArea" style="--size: 150px; --x: 50%; --y: 50%;">
+            <div class="cube" style="--colour: rgb(255, 0, 0); --duration: 10s;">
                 <div class="top"></div>
                 <span style="--i: 0"></span><span style="--i: 1"></span>
                 <span style="--i: 2"></span><span style="--i: 3"></span>
             </div>
+
+            <div class="labels">
+                <p class="cube-label">Portfolio</p>
+                <p class="cube-start">Press the cube to start</p>
+            </div>
         </div>
 
-        <!-- SECTION 0: Banner -->
-        <section class="banner-section">
-
-        </section>
-
-        <!-- SECTION 1: Projects -->
-        <section id="projects" class="project-section">
-            <div class="text">
-                <h2> MY PROJECTS </h2>
+        <div class="cubeArea" style="--size: 130px; --x: 25%; --y: 25%;">
+            <div class="cube" style="--colour: rgb(0, 0, 255); --icon-colour: rgb(67, 97, 158); --duration: 8s;">
+                <div class="top"></div>
+                <span style="--i: 0">
+                    <i class="fa-solid fa-user"></i>
+                </span>
+                <span style="--i: 1">
+                    <i class="fa-solid fa-user"></i>
+                </span>
+                <span style="--i: 2">
+                    <i class="fa-solid fa-user"></i>
+                </span><span style="--i: 3">
+                    <i class="fa-solid fa-user"></i>
+                </span>
             </div>
-            <div class="tiles">
-                <div class="tile">
-                    <video autoplay loop muted playsinline>
-                        <source src="Assets/Videos/AbyssalDread/ProjectPagePreview.mp4" type="video/mp4">
-                        Your browser does not support the video tag.
-                    </video>
-                    <div class="tile-text">
-                        <a href="https://mrsaucyvibes.itch.io/abyssal-dread" target="_blank" rel="noopener noreferrer">
-                            <h2>Abyssal Dread</h2>
-                            <p>
-                                Escape the nightmare you woke up to using the ancient weaponry of 
-                                another world and hack and slash your way through the gritty, dark, 
-                                dungeons of a prison, filled with otherworldly enemies
-                            </p>
-                        </a>
-                    </div>
-                </div>
-                <div class="tile">
-                    <video autoplay loop muted playsinline>
-                        <source src="Assets/Videos/BitterExtinction/ProjectPagePreview.mp4" type="video/mp4">
-                        Your browser does not support the video tag.
-                    </video>
-                    <div class="tile-text">
-                        <a href="https://shadylev.itch.io/bitter-extinction" target="_blank" rel="noopener noreferrer">
-                            <h2>Bitter Extinction</h2>
-                            <p>
-                                A tower defence shooter, with a dieselpunk aesthetic. You are commissioned 
-                                with fortifying an abandoned mining colony. The catch is this glacial planet 
-                                is home to metal devouring creatures, evolving as they feast on your defences. 
-                                Extinction is the only way
-                            </p>
-                        </a>
-                    </div>
-                </div>
-                <div class="tile">
-                    <video autoplay loop muted playsinline>
-                        <source src="Assets/Videos/Conjoined/ProjectPagePreview.mp4" type="video/mp4">
-                        Your browser does not support the video tag.
-                    </video>
-                    <div class="tile-text">
-                        <a href="https://conjoined.itch.io/by-naughty-spiders" target="_blank" rel="noopener noreferrer">
-                            <h2>Conjoined</h2>
-                            <p>
-                                A combat adventure game filled with challenging puzzles. You must gather a 
-                                key from a gigantic killer robot called a hattertron; programmed by Odious Keith. 
-                                Destroying it will drop a key allowing you to enter Odious Keith's castle
-                            </p>
-                        </a>
-                    </div>
-                </div>
-                <div class="tile">
-                    <video autoplay loop muted playsinline>
-                        <source src="Assets/Videos/PortalTest114/ProjectPagePreview.mp4" type="video/mp4">
-                        Your browser does not support the video tag.
-                    </video>
-                    <div class="tile-text">
-                        <a href="https://lewapp.itch.io/portal-test-114" target="_blank" rel="noopener noreferrer">
-                            <h2>Portal Test 114</h2>
-                            <p>
-                                Made in 10 days for The Untitled Game Jam #114. Portal Test 114 is a puzzle game 
-                                where you bend space and use logic to escape a series of unsettling test chambers. 
-                                Use portals and your mind to overcome each challenge
-                            </p>
-                        </a>
-                    </div>
-                </div>
-                <div class="tile">
-                    <video autoplay loop muted playsinline>
-                        <source src="Assets/Videos/LifeTide/ProjectPagePreview.mp4" type="video/mp4">
-                        Your browser does not support the video tag.
-                    </video>
-                    <div class="tile-text">
-                        <a href="https://lewapp.itch.io/lifetide" target="_blank" rel="noopener noreferrer">
-                            <h2>LifeTide</h2>
-                            <p>
-                                Made in 10 days for The Untitled Game Jam #108. Lifetide is a fast-paced 2D 
-                                top-down slasher where survival is the goal. Battle endless hordes of enemies using one of 
-                                three distinct melee weapons, each with its own  playstyle. 
-                                Every hit restores your health
-                            </p>    
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </section>
-        <!-- SECTION 2: About -->
-        <section id="about" class="about-section">
-            <div class="text">
-                <h2> About Me </h2>
-                <p>
-                    Game development has been a part of my life for as long as I can remember. It began with 
-                    creating physical games to play with friends and family, then grew into learning programming and 
-                    building digital games for others to enjoy.
-                    My passion comes from a love of games and the ways they bring people together through playful 
-                    challenges and shared experiences. At university, I worked on several team projects, and I’m now 
-                    collaborating with a few former classmates on a new title we’re proud of. I’ve also continued 
-                    developing my skills through game jams in my free time, including one of my favourite projects, 
-                    Portal Test 114.
-                </p>   
-            </div>
-        </section>
 
-        <!-- SECTION 3: Skills -->
-        <section id="skills" class="skills-section">
-            <div class="text">
-                <h2>SKILLS</h2>
+            <div class="labels">
+                <p class="cube-label">About Me</p>
             </div>
-            <ul class="cells">
-                <li class="cell">
-                    <img src="Assets/Images/Icons/L_cplusplus.png" alt="C++ Logo">
-                    <span>C++</span>
-                </li>
-                <li class="cell">
-                    <img src="Assets/Images/Icons/L_csharp.png" alt="C++ Logo">
-                    <span>C#</span>
-                </li>
-                <li class="cell">
-                    <img src="Assets/Images/Icons/L_unrealengine.png" alt="C++ Logo">
-                    <span>Unreal</span>
-                </li>
-                <li class="cell">
-                    <img src="Assets/Images/Icons/L_unity.png" alt="C++ Logo">
-                    <span>Unity</span>
-                </li>
-                <li class="cell">
-                    <img src="Assets/Images/Icons/L_git.png" alt="C++ Logo">
-                    <span>Git</span>
-                </li>
-                <li class="cell">
-                    <img src="Assets/Images/Icons/L_github.png" alt="C++ Logo">
-                    <span>GitHub</span>
-                </li>
-                <li class="cell">
-                    <img src="Assets/Images/Icons/L_gnubash.png" alt="C++ Logo">
-                    <span>Bash</span>
-                </li>
-                <li class="cell">
-                    <img src="Assets/Images/Icons/L_visualstudio.png" alt="C++ Logo">
-                    <span>VSCode</span>
-                </li>
-                <li class="cell">
-                    <img src="Assets/Images/Icons/L_visualstudio.png" alt="C++ Logo">
-                    <span>Visual Studio</span>
-                </li>
-                <li class="cell">
-                    <img src="Assets/Images/Icons/L_linux.png" alt="C++ Logo">
-                    <span>Linux</span>
-                </li>
-                <li class="cell">
-                    <img src="Assets/Images/Icons/L_windows.png" alt="C++ Logo">
-                    <span>Windows</span>
-                </li>
-                <li class="cell">
-                    <img src="Assets/Images/Icons/L_UAssetGUI.png" alt="C++ Logo">
-                    <span>UAssetGUI</span>
-                </li>
-                <li class="cell">
-                    <img src="Assets/Images/Icons/L_unrealengine.png" alt="C++ Logo">
-                    <span>UEViewer</span>
-                </li>
-                <li class="cell">
-                    <img src="Assets/Images/Icons/L_unrealengine.png" alt="C++ Logo">
-                    <span>Repak</span>
-                </li>
-            </ul>
-        </section>
+        </div>
 
-        <!-- SECTION 3: Contact -->
-        <section id="contact"></section>
+        <div class="cubeArea" style="--size: 130px; --x: 75%; --y: 25%;">
+            <div class="cube" style="--colour: rgb(255, 255, 0); --icon-colour: rgb(111, 101, 35); --duration: 8s;">
+                <div class="top"></div>
+                <span style="--i: 0">
+                    <i class="fa-solid fa-code"></i>
+                </span>
+                <span style="--i: 1">
+                    <i class="fa-solid fa-code"></i>
+                </span>
+                <span style="--i: 2">
+                    <i class="fa-solid fa-code"></i>
+                </span>
+                <span style="--i: 3">
+                    <i class="fa-solid fa-code"></i>
+                </span>
+            </div>
+
+            <div class="labels">
+                <p class="cube-label">Skills</p>
+            </div>
+        </div>
+
+        <div class="cubeArea" style="--size: 130px; --x: 25%; --y: 75%;">
+            <div class="cube" style="--colour: rgb(195, 0, 255); --icon-colour: rgb(202, 58, 140); --duration: 8s;">
+                <div class="top"></div>
+                <span style="--i: 0">
+                    <i class="fa-solid fa-diagram-project"></i>
+                </span>
+                <span style="--i: 1">
+                    <i class="fa-solid fa-diagram-project"></i>
+                </span>
+                <span style="--i: 2">
+                    <i class="fa-solid fa-diagram-project"></i>
+                </span><span style="--i: 3">
+                    <i class="fa-solid fa-diagram-project"></i>
+                </span>
+            </div>
+
+            <div class="labels">
+                <p class="cube-label">Projects</p>
+            </div>
+        </div>
+
+        <div class="cubeArea" style="--size: 130px; --x: 75%; --y: 75%;">
+            <div class="cube" style="--colour: rgb(0, 255, 0); --icon-colour: rgb(58, 202, 63); --duration: 8s;">
+                <div class="top"></div>
+                <span style="--i: 0">
+                    <i class="fa-solid fa-envelope"></i>
+                </span>
+                <span style="--i: 1">
+                    <i class="fa-solid fa-envelope"></i>
+                </span>
+                <span style="--i: 2">
+                    <i class="fa-solid fa-envelope"></i>
+                </span><span style="--i: 3">
+                    <i class="fa-solid fa-envelope"></i>
+                </span>
+            </div>
+
+            <div class="labels">
+                <p class="cube-label">Contact</p>
+            </div>
+        </div>
+    </div>
+
+    <main>
     </main> 
 </body>
 </html>

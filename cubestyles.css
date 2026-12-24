@@ -1,0 +1,244 @@
+@font-face {
+    font-family: Poppins;
+    src: url(Assets/Ethnocentric-Regular.otf);
+}
+
+:root {
+    --text-colour: #ffffff;
+    --link-colour: #4a76ee;
+    --background-colour: #050505;
+    --titlebar-colour: #bc6161;
+    --nav-colour: rgba(195, 80, 80, 0.9);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--background-colour);
+}
+
+/* BACKGROUND */
+.background {
+    z-index: 0;
+    position: fixed;
+    width: 100%;
+    height: 100%;
+}
+
+/* CUBE AREA */
+.background .cubeArea {
+    pointer-events: none;
+}
+.background > .cubeArea:not(:first-of-type) {
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.5s ease var(--show-delay, 0s), visibility 0s;
+}
+.background > .cubeArea:not(:first-of-type).is-visible {
+    opacity: 1;
+    visibility: visible;
+    transition-delay: var(--show-delay, 0s);
+}
+
+/* CUBE */
+.background .cube { 
+    pointer-events: all;
+    position: absolute;
+    width: var(--size);
+    height: var(--size);
+    top: var(--y);
+    left: var(--x);
+    translate: -50% -50%;
+    animation: cube var(--duration, 4s) linear infinite;
+    transition: scale 1.2s ease 0.15s;
+}
+@media (max-width: 800px) {
+    .background .cube { 
+        width: calc(var(--size) * 0.8);
+        height: calc(var(--size) * 0.8);;
+    }
+}
+@media (max-width: 500px) {
+    .background .cube { 
+        width: calc(var(--size) * 0.5);
+        height: calc(var(--size) * 0.5);;
+    }
+}
+@keyframes cube {
+    0% {
+        transform: rotateX(-30deg) rotateY(0deg);
+    }
+    100% {
+        transform: rotateX(-30deg) rotateY(360deg);
+    }
+}
+.background .cube:hover {
+    scale: 1.2;
+}
+
+
+/* LABELS */
+.background .labels {
+    pointer-events: none;
+}
+
+.background .labels .cube-label {
+    font-size: 20px;
+    position: absolute;
+    color: var(--text-colour);
+    left: var(--x);
+    top: var(--y);
+    translate: -50% -50%;
+    transform: translate3d(0, 20px, calc(var(--size) / 2 + 100px));
+    transition: scale 1.2s ease;
+}
+@media (max-width: 800px) {
+    .background .labels .cube-label {
+        font-size: 16px;
+    }
+}
+@media (max-width: 500px) {
+    .background .labels .cube-label {
+        font-size: 10px;
+    }
+}
+.background .cube:hover ~ .labels .cube-label {
+    scale: 1.2;
+}
+
+.background .labels .cube-start {
+    font-size: 16px;
+    position: absolute;
+    text-align: center;
+    color: var(--text-colour);
+    left: var(--x);
+    top: var(--y);
+    translate: -50% -50%;
+    transform: translate3d(0, 190px, calc(var(--size) / 2 + 100px));
+    animation: showstart 3s ease-out 1;
+    transition: opacity 1s ease;
+}
+@media (max-width: 800px) {
+    .background .labels .cube-start {
+        font-size: 12px;
+    }
+}
+@media (max-width: 500px) {
+    .background .labels .cube-start {
+        font-size: 8px;
+    }
+}
+@keyframes showstart {
+    0% {
+        transform: translate3d(0, 20px, calc(var(--size) / 2 + 100px));
+        opacity: 0%;
+    }
+
+    50% {
+        opacity: 0%;
+    }
+
+    100% {
+        transform: translate3d(0, 190px, calc(var(--size) / 2 + 100px));
+        opacity: 100%;
+    }
+}
+
+.background .cube:hover ~ .labels .cube-start {
+    opacity: 0%;
+}
+
+/* DIV */
+.background div {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+}
+
+.background div.top {
+    position: absolute;
+    background: #222;  
+    transform: rotateX(90deg) translateZ(calc(var(--size) / 2)); 
+}
+@media (max-width: 800px) {
+    .background div.top {
+        position: absolute;
+        background: #222;  
+        transform: rotateX(90deg) translateZ(calc((var(--size) * 0.8) / 2)); 
+    }
+}
+@media (max-width: 500px) {
+    .background div.top {
+        position: absolute;
+        background: #222;  
+        transform: rotateX(90deg) translateZ(calc((var(--size) * 0.5) / 2)); 
+    }
+}
+
+.background div .top::before {
+    content: '';
+    position: absolute;
+    width: var(--size);
+    height: var(--size);
+    background: var(--colour);
+    transform: translateZ(calc(-1.26 * var(--size)));
+    filter: blur(20px);
+    box-shadow: 0 0 120px var(--colour);
+}
+@media (max-width: 800px) {
+    .background div .top::before {
+        width: calc(0.8 * var(--size));
+        height: calc(0.8 * var(--size));
+        transform: translateZ(calc(0.8 * -1.26 * var(--size)));
+    }
+}
+@media (max-width: 500px) {
+    .background div .top::before {
+        width: calc(0.5 * var(--size));
+        height: calc(0.5 * var(--size));
+        transform: translateZ(calc(0.5 * -1.26 * var(--size)));
+    }
+}
+
+
+.background div span {
+    position: absolute;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 40px;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(#151515, var(--colour));
+    color: var(--icon-colour);
+    transform: rotateY(calc(90deg * var(--i))) translateZ(calc(var(--size) / 2));
+}
+@media (max-width: 800px) {
+    .background div span {
+        font-size: 32px;
+        transform: rotateY(calc(90deg * var(--i))) translateZ(calc((var(--size) * 0.8) / 2));
+    }
+}
+@media (max-width: 500px) {
+    .background div span {
+        font-size: 20px;
+        transform: rotateY(calc(90deg * var(--i))) translateZ(calc((var(--size) * 0.5) / 2));
+    }
+}
