@@ -48,12 +48,16 @@ body {
 .background > .cubeArea:not(:first-of-type) {
     opacity: 0;
     visibility: hidden;
-    transition: opacity 0.5s ease var(--show-delay, 0s), visibility 0s;
+    transition: 
+        opacity 0.5s ease var(--show-delay, 0s),
+        visibility 0s linear calc(var(--show-delay, 0s) + 0.5s);
 }
 .background > .cubeArea:not(:first-of-type).is-visible {
     opacity: 1;
     visibility: visible;
-    transition-delay: var(--show-delay, 0s);
+    transition:
+        opacity 0.5s ease var(--show-delay, 0s),
+        visibility 0s linear var(--show-delay, 0s);
 }
 
 /* CUBE */

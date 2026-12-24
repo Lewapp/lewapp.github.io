@@ -1,13 +1,39 @@
 const cubeAreas = document.querySelectorAll(".background > .cubeArea");
+const firstCube = cubeAreas[0].querySelector(".cube");
+const firstLabel = cubeAreas[0].querySelector(".cube-label");
 const cubeStartLabel = cubeAreas[0].querySelector(".cube-start");
+let initialStart = 1;
 
-cubeAreas[0].querySelector(".cube").addEventListener("click", () => {
-  cubeAreas[0].querySelector(".cube").style.setProperty("--colour", "rgb(255, 0 , 0)");
-  cubeAreas[0].querySelector(".cube-label").style.opacity = "1";
-  for (let i = 1; i < cubeAreas.length; i++)
-  {
-    cubeAreas[i].style.setProperty("--show-delay", `${i - 1}s`);
-    cubeAreas[i].classList.add("is-visible");
-  }
-  cubeStartLabel.style.opacity = "0";
+firstCube.addEventListener("click", () => {
+    firstCube.style.setProperty("--colour", "rgb(255, 0, 0)");
+    firstLabel.style.opacity = "1";
+    
+    for (let i = 1; i < cubeAreas.length; i++) {
+        cubeAreas[i].style.setProperty("--show-delay", `${(i - initialStart) * initialStart}s`);
+        cubeAreas[i].classList.add("is-visible");
+    }
+
+    initialStart = 0;
+    firstLabel.textContent = "Portfolio";
+    cubeStartLabel.style.opacity = "0";
 });
+
+for (let i = 1; i < cubeAreas.length; i++) {
+    const clickedCube = cubeAreas[i].querySelector(".cube");
+
+    clickedCube.addEventListener("click", () => {
+        const colour = getComputedStyle(clickedCube).getPropertyValue("--colour").trim();
+        const labelText = cubeAreas[i].querySelector(".cube-label").textContent.trim();
+
+        firstCube.style.setProperty("--colour", colour);
+
+        for (let j = 1; j < cubeAreas.length; j++) {
+            cubeAreas[j].style.setProperty("--show-delay", "0s");
+            cubeAreas[j].classList.remove("is-visible");
+        }
+
+        firstLabel.textContent = labelText;
+        cubeStartLabel.style.opacity = "1";
+        cubeStartLabel.textContent = "Press cube to return";
+  });
+}
