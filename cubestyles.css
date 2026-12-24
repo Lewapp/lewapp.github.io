@@ -9,6 +9,17 @@
     --background-colour: #050505;
     --titlebar-colour: #bc6161;
     --nav-colour: rgba(195, 80, 80, 0.9);
+    --lowered-y: 70%;
+}
+@media (max-width: 800px) {
+    :root {
+        --lowered-y: 80%;
+    }
+}
+@media (max-width: 500px) {
+    :root {
+        --lowered-y: 80%;
+    }
 }
 
 * {
@@ -70,7 +81,9 @@ body {
     left: var(--x);
     translate: -50% -50%;
     animation: cube var(--duration, 4s) linear infinite;
-    transition: scale 1.2s ease 0.15s;
+    transition: 
+        scale 1.2s ease 0.15s,
+        top 0.8s ease;
 }
 @media (max-width: 800px) {
     .background .cube { 
@@ -110,7 +123,9 @@ body {
     top: var(--y);
     translate: -50% -50%;
     transform: translate3d(0, 20px, calc(var(--size) / 2 + 100px));
-    transition: scale 1.2s ease;
+    transition: 
+        scale 1.2s ease,
+        top 0.8s ease;
 }
 .background > .cubeArea:first-of-type .cube-label {
     opacity: 0;
@@ -139,11 +154,30 @@ body {
     translate: -50% -50%;
     transform: translate3d(0, 190px, calc(var(--size) / 2 + 100px));
     animation: showstart 3s ease-out 1;
-    transition: opacity 1s ease;
+    transition: 
+        opacity 1s ease
+        top 0.8s ease;
 }
 @media (max-width: 800px) {
     .background .labels .cube-start {
         font-size: 12px;
+        transform: translate3d(0, 130px, calc(var(--size) / 2 + 100px));
+        animation: showstartsmall 3s ease-out 1;
+    }
+    @keyframes showstartsmall {
+        0% {
+            transform: translate3d(0, 0px, calc(var(--size) / 2 + 100px));
+            opacity: 0%;
+        }
+
+        50% {
+            opacity: 0%;
+        }
+
+        100% {
+            transform: translate3d(0, 130px, calc(var(--size) / 2 + 100px));
+            opacity: 100%;
+        }
     }
 }
 @keyframes showstart {

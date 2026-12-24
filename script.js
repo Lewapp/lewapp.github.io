@@ -16,14 +16,19 @@ firstCube.addEventListener("click", () => {
     initialStart = 0;
     firstLabel.textContent = "Portfolio";
     cubeStartLabel.style.opacity = "0";
+    cubeAreas[0].style.setProperty("--y", "50%");
 });
 
 for (let i = 1; i < cubeAreas.length; i++) {
     const clickedCube = cubeAreas[i].querySelector(".cube");
 
     clickedCube.addEventListener("click", () => {
-        const colour = getComputedStyle(clickedCube).getPropertyValue("--colour").trim();
-        const labelText = cubeAreas[i].querySelector(".cube-label").textContent.trim();
+        const colour = getComputedStyle(clickedCube).getPropertyValue("--colour")
+        .trim();
+        const labelText = cubeAreas[i].querySelector(".cube-label").textContent
+        .trim();
+        const loweredY = getComputedStyle(document.documentElement).getPropertyValue("--lowered-y")
+        .trim();
 
         firstCube.style.setProperty("--colour", colour);
 
@@ -35,5 +40,8 @@ for (let i = 1; i < cubeAreas.length; i++) {
         firstLabel.textContent = labelText;
         cubeStartLabel.style.opacity = "1";
         cubeStartLabel.textContent = "Press cube to return";
+
+       cubeAreas[0].style.setProperty("--y", loweredY);
+
   });
 }
