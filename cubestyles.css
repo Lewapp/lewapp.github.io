@@ -283,52 +283,75 @@ body {
 /* SECTIONS * /
 /* - Project */
 .project-section {
-    --card-size: min(60vw, 40vh);
+    --card-width: 30vw;
+
     display: none;
     position: fixed;
-    top: 0;
+    top: 0%;
     width: 100vw;
     height: 50vh;
-    overflow-x: scroll;
-    overflow-y: visible;
+}
+@media (max-width: 1200px) {
+    .project-section {
+        --card-width: 40vw;
+    }
+}
+@media (max-width: 800px) {
+    .project-section {
+        --card-width: 50vw;
+    }
+}
+@media (max-width: 500px) {
+    .project-section {
+        --card-width: 70vw;
+    }
 }
 
-.project-section::-webkit-scrollbar {
+
+
+.project-section .wrapper::-webkit-scrollbar {
     display: none;;
 }
 
 .project-section .wrapper {
     display: flex;
     justify-content: flex-start;
-    width: max-content;
-    white-space: nowrap;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    overflow-x: scroll;
     gap: 10px;
-    padding-inline: calc((100vw - var(--card-size)) / 2)
+
+    padding-inline: calc((100% - var(--card-width)) / 2);
+    box-sizing: border-box;
+    scroll-snap-type: x proximity;
 }
 
 .project-section .wrapper .prj {
-    flex: 0 0 var(--card-size);
-    opacity: 0.2;
-    scale: 0.9;
-    height: 100vh;
     position: relative;
+    
+    flex: 0 0 var(--card-width);  
+    width: var(--card-width);  
+    aspect-ratio: 1 / 1;
+    opacity: 0.3;
+    scale: 0.75;
     transform-origin: center;
     transform: perspective(1600px) rotateY(30deg);
     transition: 0.5s;
+
+    scroll-snap-align: center;    
 }
 .project-section .wrapper .prj:hover {
     opacity: 1;
-    scale: 1;
+    scale: 0.9;
     transform: perspective(1600px) rotateY(0deg);
 }
 
-
 .project-section .wrapper .prj video {
-    width: var(--card-size);
-    position: absolute;
-    top: 25%;
-    left: 50%;
-    transform: translateX(-50%) translateY(-50%);
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+
     border: 4px solid var(--border-colour);  
     border-radius: 10%;
     box-shadow:
@@ -337,24 +360,40 @@ body {
         inset 0 0 8px var(--border-colour);
 }
 
-.project-section .wrapper .prj a {
+.project-section .wrapper .prj h2 {
     position: absolute;
-    font-size: 15px;
-    top: 40%;
+    top: 85%;
     left: 50%;
     transform: translateX(-50%) translateY(-50%);
+
+    text-align: center;
+    width: 80%;
+    
+    text-decoration: none;
+    background: rgba(0, 0, 0, 0.75);
+    padding: 0.7em;
+    border-radius: 20px;
+    
     color: white;
     text-shadow:
         0 0 5px var(--title-colour),
         0 0 12px var(--title-colour),
         0 0 24px var(--title-colour);
-    text-decoration: none;
-    background: rgba(0, 0, 0, 0.75);
-    padding: 0.7em;
-    border-radius: 20px;
+
+    pointer-events: none;
 }
-@media (width: 500px) {
-    .project-section .wrapper .prj a {
-       font-size: 10px;
+@media (max-width: 1200px) {
+    .project-section .wrapper .prj h2 {
+        font-size: 1.3rem;
+    }
+}
+@media (max-width: 800px) {
+    .project-section .wrapper .prj h2 {
+        font-size: 1.2rem;
+    }
+}
+@media (max-width: 500px) {
+    .project-section .wrapper .prj h2 {
+        font-size: 1rem;
     }
 }

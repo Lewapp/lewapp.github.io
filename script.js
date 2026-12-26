@@ -66,7 +66,10 @@ document.querySelectorAll(".prj video").forEach(video => {
     });
 });
 
-prjSection.addEventListener("wheel", (event) => {
-    event.preventDefault();
-    prjSection.scrollLeft += event.deltaY;
-}, {passive: false});
+const prjWrapper = prjSection.querySelector(".wrapper");
+prjWrapper.addEventListener("wheel", (event) => {
+  if (event.deltaY === 0) return;
+
+  event.preventDefault();
+  prjWrapper.scrollBy({ left: event.deltaY });
+}, { passive: false });
