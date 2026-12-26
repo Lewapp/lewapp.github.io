@@ -278,3 +278,55 @@ body {
         transform: rotateY(calc(90deg * var(--i))) translateZ(calc((var(--size) * 0.5) / 2));
     }
 }
+
+
+/* SECTIONS * /
+/* - Project */
+.project-section {
+    display: none;
+    position: fixed;
+    top: 0;
+    width: 100vw;
+    height: 50vh;
+    overflow-x: auto;
+    overflow-y: visible;
+}
+
+.project-section::-webkit-scrollbar {
+    display: none;;
+}
+
+.project-section .wrapper {
+    display: flex;
+    justify-content: flex-start;
+    width: max-content;
+    white-space: nowrap;
+    gap: 10px;
+}
+
+.project-section .wrapper .prj {
+    flex: 0 0 min(60vw, 40vh);
+    opacity: 0.2;
+    scale: 0.9;
+    height: 100vh;
+    position: relative;
+    transform-origin: center;
+    transform: perspective(1600px) rotateY(30deg);
+    transition: 0.5s;
+}
+.project-section .wrapper .prj:hover {
+    opacity: 1;
+    scale: 1;
+    transform: perspective(1600px) rotateY(0deg);
+}
+
+.project-section .wrapper .prj video {
+    width: min(60vw, 40vh);
+    position: absolute;
+    top: 25%;
+    left: 50%;
+    transform: translateX(-50%) translateY(-50%);
+    border-radius: 10%;
+    -webkit-box-reflect: below 2px
+        linear-gradient(transparent, rgba(255, 255, 255, 0.2));
+}

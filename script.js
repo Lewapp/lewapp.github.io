@@ -4,6 +4,8 @@ const firstLabel = cubeAreas[0].querySelector(".cube-label");
 const cubeStartLabel = cubeAreas[0].querySelector(".cube-start");
 let initialStart = 1;
 
+const projectSection = document.querySelector(".project-section");
+
 firstCube.addEventListener("click", () => {
     firstCube.style.setProperty("--colour", "rgb(255, 0, 0)");
     firstLabel.style.opacity = "1";
@@ -17,6 +19,7 @@ firstCube.addEventListener("click", () => {
     firstLabel.textContent = "Portfolio";
     cubeStartLabel.style.opacity = "0";
     cubeAreas[0].style.setProperty("--y", "50%");
+    projectSection.style.display = "none";
 });
 
 for (let i = 1; i < cubeAreas.length; i++) {
@@ -41,7 +44,15 @@ for (let i = 1; i < cubeAreas.length; i++) {
         cubeStartLabel.style.opacity = "1";
         cubeStartLabel.textContent = "Press cube to return";
 
-       cubeAreas[0].style.setProperty("--y", loweredY);
+        cubeAreas[0].style.setProperty("--y", loweredY);
 
-  });
+        projectSection.style.display = i === 2 ? "block" : "none";
+    });
 }
+
+const prjSection = document.querySelector(".project-section");
+
+prjSection.addEventListener("wheel", (event) => {
+    event.preventDefault();
+    prjSection.scrollLeft += event.deltaY;
+}, {passive: false});
