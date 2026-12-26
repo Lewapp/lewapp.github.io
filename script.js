@@ -4,7 +4,8 @@ const firstLabel = cubeAreas[0].querySelector(".cube-label");
 const cubeStartLabel = cubeAreas[0].querySelector(".cube-start");
 let initialStart = 1;
 
-const projectSection = document.querySelector(".project-section");
+const prjSection = document.querySelector(".project-section");
+const startPercent = 20; 
 
 firstCube.addEventListener("click", () => {
     firstCube.style.setProperty("--colour", "rgb(255, 0, 0)");
@@ -19,7 +20,7 @@ firstCube.addEventListener("click", () => {
     firstLabel.textContent = "Portfolio";
     cubeStartLabel.style.opacity = "0";
     cubeAreas[0].style.setProperty("--y", "50%");
-    projectSection.style.display = "none";
+    prjSection.style.display = "none";
 });
 
 for (let i = 1; i < cubeAreas.length; i++) {
@@ -46,11 +47,24 @@ for (let i = 1; i < cubeAreas.length; i++) {
 
         cubeAreas[0].style.setProperty("--y", loweredY);
 
-        projectSection.style.display = i === 2 ? "block" : "none";
+        prjSection.style.display = i === 2 ? "block" : "none";
     });
 }
 
-const prjSection = document.querySelector(".project-section");
+document.querySelectorAll(".prj video").forEach(video => {
+    const setStartPosition = () => {
+        video.currentTime = video.duration * (startPercent / 100);
+    };
+
+    video.addEventListener("loadedmetadata", setStartPosition);
+    video.load();
+
+    video.addEventListener("mouseenter", () => video.play());
+
+    video.addEventListener("mouseleave", () => {
+      video.pause();
+    });
+});
 
 prjSection.addEventListener("wheel", (event) => {
     event.preventDefault();
