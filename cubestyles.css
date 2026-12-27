@@ -11,12 +11,7 @@
     --nav-colour: rgba(195, 80, 80, 0.9);
     --lowered-y: 70%;
 }
-@media (max-width: 800px) {
-    :root {
-        --lowered-y: 80%;
-    }
-}
-@media (max-width: 500px) {
+@media (max-width: 1200px) {
     :root {
         --lowered-y: 80%;
     }
@@ -288,7 +283,7 @@ body {
 }
 
 .top-side {
-    --card-width: 28vw;
+    --card-width: 25vw;
 
     display: none;
     position: fixed;
@@ -314,7 +309,7 @@ body {
 
 
 .project-section .top-side .wrapper::-webkit-scrollbar {
-    display: none;;
+    display: none;
 }
 
 .project-section .top-side .wrapper {
@@ -404,59 +399,53 @@ body {
 
 .project-section .bottom-side {
     display: none;
-    grid-template-columns: 1vw 1fr 28vw 1fr 1vw;
+    align-items: center;
+    gap: 20vw;
+
     position: fixed;
-    top: 60%;
+    top: 50%;
     width: 100vw;
-    height: 40vh;
-    align-items: start;
+    height: 50vh;
     pointer-events: none;
-
-
+}
+@media (max-width: 1200px)
+{
+    .project-section .bottom-side {
+        gap: 10vw;
+        flex-direction: column;
+    }
+}
+@media (max-width: 800px)
+{
+    .project-section .bottom-side {
+        top: 55%;
+        height: 45vh;
+        flex-direction: column;
+    }
 }
 
 .project-section .bottom-side div {
-    color: white;
-    text-shadow:
-        0 0 5px var(--title-colour),
-        0 0 12px var(--title-colour),
-        0 0 24px var(--title-colour);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    
+    font-size: 0.7rem;
+    color: rgba(255, 255, 255, 0.436);
     text-align: center;
-
-    height: 95%;
+}
+@media (max-width: 800px)
+{
+    .project-section .bottom-side div {
+        font-size: 0.5rem;
+    }
 }
 
 .project-section .bottom-side .game-description {
     grid-column: 2;
-
-    border: 2px solid var(--border-colour);
-    border-radius: 10%;
-    box-shadow:
-        0 0 6px var(--border-colour),
-        0 0 18px var(--border-colour),
-        inset 0 0 8px var(--border-colour);
-
-    background-color: rgb(18, 18, 18);
-}
-
-.project-section .bottom-side .game-description h2 {
-    margin-top: 20px;
+    width: 100%;
 }
 
 .project-section .bottom-side .game-context {
     grid-column: 4;
-
-    border: 2px solid var(--border-colour);
-    border-radius: 10%;
-    box-shadow:
-        0 0 6px var(--border-colour),
-        0 0 18px var(--border-colour),
-        inset 0 0 8px var(--border-colour);
-
-
-    background-color: rgb(18, 18, 18);
-}
-
-.project-section .bottom-side .game-context h2 {
-    margin-top: 20px;
+    width: 100%;
 }

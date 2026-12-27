@@ -50,7 +50,7 @@ for (let i = 1; i < cubeAreas.length; i++) {
         cubeAreas[0].style.setProperty("--y", loweredY);
 
         topSide.style.display = i === 2 ? "block" : "none";
-        bottomSide.style.display = i === 2 ? "grid" : "none";
+        bottomSide.style.display = i === 2 ? "flex" : "none";
     });
 }
 
