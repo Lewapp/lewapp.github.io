@@ -4,7 +4,8 @@ const firstLabel = cubeAreas[0].querySelector(".cube-label");
 const cubeStartLabel = cubeAreas[0].querySelector(".cube-start");
 let initialStart = 1;
 
-const prjSection = document.querySelector(".project-section");
+const topSide = document.querySelector(".top-side");
+const bottomSide = document.querySelector(".bottom-side");
 const startPercent = 20; 
 
 firstCube.addEventListener("click", () => {
@@ -20,7 +21,8 @@ firstCube.addEventListener("click", () => {
     firstLabel.textContent = "Portfolio";
     cubeStartLabel.style.opacity = "0";
     cubeAreas[0].style.setProperty("--y", "50%");
-    prjSection.style.display = "none";
+    topSide.style.display = "none";
+    bottomSide.style.display = "none";
 });
 
 for (let i = 1; i < cubeAreas.length; i++) {
@@ -47,7 +49,8 @@ for (let i = 1; i < cubeAreas.length; i++) {
 
         cubeAreas[0].style.setProperty("--y", loweredY);
 
-        prjSection.style.display = i === 2 ? "block" : "none";
+        topSide.style.display = i === 2 ? "block" : "none";
+        bottomSide.style.display = i === 2 ? "grid" : "none";
     });
 }
 
@@ -66,10 +69,35 @@ document.querySelectorAll(".prj video").forEach(video => {
     });
 });
 
-const prjWrapper = prjSection.querySelector(".wrapper");
+const prjWrapper = topSide.querySelector(".wrapper");
 prjWrapper.addEventListener("wheel", (event) => {
   if (event.deltaY === 0) return;
 
   event.preventDefault();
   prjWrapper.scrollBy({ left: event.deltaY });
 }, { passive: false });
+
+const cards = [...prjWrapper.querySelectorAll(".prj")];
+function updateSnappedCard() {
+    const wrapperCentre = prjWrapper.getBoundingClientRect().left + prjWrapper.clientWidth / 2;
+
+    let closestCard = null;
+    let closestDistance = Infinity;
+
+    for (const card of cards) {
+        const rect = card.getBoundingClientRect();
+        const cardCentre = rect.left + rect.width / 2;
+        const distance = Math.abs(wrapperCentre - cardCentre);
+
+        if (distance < closestDistance) {
+            closestDistance = distance;
+            closestCard = card;
+        }
+    }
+
+    cards.forEach(card => card.classList.toggle("is-snapped", card === closestCard));
+}
+
+prjWrapper.addEventListener("scroll", updateSnappedCard);
+window.addEventListener("resize", updateSnappedCard);
+updateSnappedCard();
