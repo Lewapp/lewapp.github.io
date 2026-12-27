@@ -63,6 +63,24 @@ prjWrapper.addEventListener("wheel", (event) => {
 }, { passive: false });
 
 const cards = [...prjWrapper.querySelectorAll(".prj")];
+
+for (const card of cards) {
+    const rotator = card.querySelector(".rotator");
+    if (rotator == null)
+        continue;
+
+    rotator.addEventListener("click", () => {
+        rotator.classList.toggle("is-selected");
+    });
+
+    const video = card.querySelector("video");
+    if (!video) continue;
+
+    video.addEventListener("loadedmetadata", () => {
+        video.currentTime = video.duration * 0.2;
+    }, { once: true });
+}
+
 function updateSnappedCard() {
     const wrapperCentre = prjWrapper.getBoundingClientRect().left + prjWrapper.clientWidth / 2;
 
@@ -74,6 +92,10 @@ function updateSnappedCard() {
         const cardCentre = rect.left + rect.width / 2;
         const distance = Math.abs(wrapperCentre - cardCentre);
 
+        card.addEventListener("click", () => {
+            card.classList.toggle("is-selected");
+        });
+
         if (distance < closestDistance) {
             closestDistance = distance;
             closestCard = card;
@@ -82,10 +104,6 @@ function updateSnappedCard() {
 
     cards.forEach(card => {
         const video = card.querySelector("video");
-
-        video.addEventListener("loadedmetadata", () => {
-            video.currentTime = video.duration * 0.2;
-        }, { once: true });
 
         if (card === closestCard) {
             video.play().catch(() => {

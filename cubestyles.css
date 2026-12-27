@@ -346,20 +346,52 @@ body {
     transform: perspective(1600px) rotateY(0deg);
 }
 
-.project-section .top-side .wrapper .prj video {
+.project-section .top-side .wrapper .prj .rotator {
     width: 100%;
     height: 100%;
-    object-fit: cover;
-
+    
     border: 4px solid var(--border-colour);  
     border-radius: 10%;
     box-shadow:
         0 0 6px var(--border-colour),
         0 0 18px var(--border-colour),
         inset 0 0 8px var(--border-colour);
+    
+    transform-style: preserve-3d;
+    transition: transform 0.5s;
+}
+.project-section .top-side .wrapper .prj .rotator.is-selected {
+    transform: rotateY(180deg);
 }
 
-.project-section .top-side .wrapper .prj h2 {
+
+.project-section .top-side .wrapper .prj .rotator .front,
+.project-section .top-side .wrapper .prj .rotator .back {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    border-radius: 10%;
+    backface-visibility: hidden;
+}
+
+
+.project-section .top-side .wrapper .prj .rotator .back {
+    transform: rotateY(180deg);
+    background: #2a2a2a; 
+    color: white;
+    display: flex;
+    align-items: start;
+    justify-content: center;
+}
+
+.project-section .top-side .wrapper .prj .rotator .front video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 10%;
+}
+
+.project-section .top-side .wrapper .prj .rotator .front h2 {
     position: absolute;
     top: 85%;
     left: 50%;
