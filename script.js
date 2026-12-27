@@ -21,8 +21,8 @@ firstCube.addEventListener("click", () => {
     firstLabel.textContent = "Portfolio";
     cubeStartLabel.style.opacity = "0";
     cubeAreas[0].style.setProperty("--y", "50%");
-    topSide.style.display = "none";
-    bottomSide.style.display = "none";
+    topSide.classList.remove("set-opacity");
+    bottomSide.classList.remove("set-opacity");
 });
 
 for (let i = 1; i < cubeAreas.length; i++) {
@@ -49,8 +49,10 @@ for (let i = 1; i < cubeAreas.length; i++) {
 
         cubeAreas[0].style.setProperty("--y", loweredY);
 
-        topSide.style.display = i === 2 ? "block" : "none";
-        bottomSide.style.display = i === 2 ? "flex" : "none";
+        if (i === 2) {
+            topSide.classList.toggle("set-opacity");
+            bottomSide.classList.toggle("set-opacity");
+        }
     });
 }
 
