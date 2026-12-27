@@ -54,21 +54,6 @@ for (let i = 1; i < cubeAreas.length; i++) {
     });
 }
 
-document.querySelectorAll(".prj video").forEach(video => {
-    const setStartPosition = () => {
-        video.currentTime = video.duration * (startPercent / 100);
-    };
-
-    video.addEventListener("loadedmetadata", setStartPosition);
-    video.load();
-
-    video.addEventListener("mouseenter", () => video.play());
-
-    video.addEventListener("mouseleave", () => {
-      video.pause();
-    });
-});
-
 const prjWrapper = topSide.querySelector(".wrapper");
 prjWrapper.addEventListener("wheel", (event) => {
   if (event.deltaY === 0) return;
@@ -95,7 +80,23 @@ function updateSnappedCard() {
         }
     }
 
-    cards.forEach(card => card.classList.toggle("is-snapped", card === closestCard));
+    cards.forEach(card => {
+        const video = card.querySelector("video");
+
+        video.addEventListener("loadedmetadata", () => {
+            video.currentTime = video.duration * 0.2;
+        }, { once: true });
+
+        if (card === closestCard) {
+            video.play().catch(() => {
+                // Playback may be blocked by the browser.
+            });
+        } else {
+            video.pause();
+        }
+
+        card.classList.toggle("is-snapped", card === closestCard)
+        });
 }
 
 prjWrapper.addEventListener("scroll", updateSnappedCard);
