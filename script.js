@@ -88,6 +88,12 @@ function updateSnappedCard() {
     let closestDistance = Infinity;
 
     for (const card of cards) {
+        const rotator = card.querySelector(".rotator");
+        if (rotator != null) {
+            rotator.classList.remove("is-selected");
+        }
+            
+        
         const rect = card.getBoundingClientRect();
         const cardCentre = rect.left + rect.width / 2;
         const distance = Math.abs(wrapperCentre - cardCentre);
