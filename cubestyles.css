@@ -703,25 +703,15 @@ body {
         0 0 18px var(--colour),
         inset 0 0 8px var(--colour);
 }
-.skills-section .skills .skill-group ul li:hover a > span:nth-child(5) {
-    transform: translate(0px, -80px);
+.skills-section .skills .skill-group ul li:hover a span:nth-child(3) {
+    transform: translate(0px, -30px);
     scale: 1.16;
     opacity: 1;
 }
-.skills-section .skills .skill-group ul li:hover a span:nth-child(4) {
-    transform: translate(0px, -60px);
+.skills-section .skills .skill-group ul li:hover a span:nth-child(2) {
+    transform: translate(0px, -15px);
     scale: 1.12;
     opacity: 0.8;
-}
-.skills-section .skills .skill-group ul li:hover a span:nth-child(3) {
-    transform: translate(0px, -40px);
-    scale: 1.08;
-    opacity: 0.6;
-}
-.skills-section .skills .skill-group ul li:hover a span:nth-child(2) {
-    transform: translate(0px, -20px);
-    scale: 1.04;
-    opacity: 0.4;
 }
 .skills-section .skills .skill-group ul li:hover a span:nth-child(1) {
     opacity: 0.2;
@@ -734,13 +724,15 @@ body {
     transform: translateX(-50%);
     font-size: var(--item-text-size);
     text-align: center;
+    opacity: 0;
     transition: 0.5s;
-    -webkit-text-stroke: 0.5px black
+    -webkit-text-stroke: 0.7px black
 }
 .skills-section .skills .skill-group ul li:hover a span p {
     position: absolute;
     font-size: calc(var(--item-text-size) * 2);
     text-align: center;
+    opacity: 1;
     transition: 0.5s;
 }
 
