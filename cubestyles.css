@@ -210,20 +210,20 @@ body {
 
 .background div.top {
     position: absolute;
-    background: #222;  
+    background: var(--colour-top);   
     transform: rotateX(90deg) translateZ(calc(var(--size) / 2)); 
 }
 @media (max-width: 800px) {
     .background div.top {
         position: absolute;
-        background: #222;  
+        background: var(--colour-top);  
         transform: rotateX(90deg) translateZ(calc((var(--size) * 0.8) / 2)); 
     }
 }
 @media (max-width: 500px) {
     .background div.top {
         position: absolute;
-        background: #222;  
+        background: var(--colour-top); 
         transform: rotateX(90deg) translateZ(calc((var(--size) * 0.5) / 2)); 
     }
 }
@@ -262,7 +262,7 @@ body {
     font-size: 40px;
     width: 100%;
     height: 100%;
-    background: linear-gradient(#151515, var(--colour));
+    background: linear-gradient(var(--colour-side), var(--colour));
     color: var(--icon-colour);
     transform: rotateY(calc(90deg * var(--i))) translateZ(calc(var(--size) / 2));
 }
@@ -574,4 +574,183 @@ body {
 .project-section .bottom-side .game-context {
     grid-column: 4;
     width: 100%;
+}
+
+
+.skills-section {
+    --title-size: 1.4rem;
+    --element-size: 80px;
+    --icon-img-size: 45px;
+    --icon-txt-size: 40px;
+    --item-text-size: 0.6rem;
+    
+    position: fixed;
+    top: 0%;
+    width: 100vw;
+    height: 50vh;
+    margin-top: 5vh;
+    opacity: 0;
+    pointer-events: none;
+
+    transition: 0.5s;
+
+    color: white;
+}
+.skills-section.set-opacity {
+    opacity: 1;
+    pointer-events: auto;
+}
+@media (max-width: 800px) {
+    .skills-section {
+        --title-size: 1.1rem;      
+        --element-size: 67px;
+        --icon-img-size: 38px;
+        --icon-txt-size: 34px;
+        --item-text-size: 0.5rem;    
+    }
+}
+@media (max-width: 700px) {
+    .skills-section {
+        --title-size: 1rem;
+        --element-size: 60px;
+        --icon-img-size: 34px;
+        --icon-txt-size: 30px;
+        --item-text-size: 0.45rem;
+
+        margin-top: 7vh;
+    }
+}
+
+.skills-section .skills {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    
+    height: 50vh;
+    width: 100vw;
+    perspective: 1600px;
+
+    padding: 0 10%;
+    
+}
+@media (max-width: 600px) {
+    .skills-section .skills {
+        display: flex;
+        flex-direction: column;
+        justify-content: start;
+        align-items: center;
+    }
+}
+
+.skills-section .skills .skill-group {
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    justify-content: start;
+    align-items: center;
+    padding: 15px 0;
+}
+@media (max-width: 800px) {
+    .skills-section .skills .skill-group {
+        padding: 0;
+    }
+}
+
+.skills-section .skills .skill-group h2 {
+    font-size: var(--title-size);
+    margin: 5% 0;
+}
+
+.skills-section .skills .skill-group ul {   
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    transform-style: preserve-3d;
+    transform: rotateX(30deg);
+    gap: 10px;
+}
+
+.skills-section .skills .skill-group ul li {
+    position: relative;
+    list-style: none;
+    width: var(--element-size);
+    height: var(--element-size);
+}
+
+.skills-section .skills .skill-group ul li a span {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #333333;
+    color: white;
+    border-radius: 10%;
+    border: 4px solid var(--colour);  
+    font-size: var(--icon-txt-size);
+    opacity: 0.1;
+    transition: 0.5s;
+}
+.skills-section .skills .skill-group ul li:hover a span {
+    z-index: 1000;
+    transition: 0.5s;
+
+    box-shadow:
+        0 0 6px var(--colour),
+        0 0 18px var(--colour),
+        inset 0 0 8px var(--colour);
+}
+.skills-section .skills .skill-group ul li:hover a > span:nth-child(5) {
+    transform: translate(0px, -80px);
+    scale: 1.16;
+    opacity: 1;
+}
+.skills-section .skills .skill-group ul li:hover a span:nth-child(4) {
+    transform: translate(0px, -60px);
+    scale: 1.12;
+    opacity: 0.8;
+}
+.skills-section .skills .skill-group ul li:hover a span:nth-child(3) {
+    transform: translate(0px, -40px);
+    scale: 1.08;
+    opacity: 0.6;
+}
+.skills-section .skills .skill-group ul li:hover a span:nth-child(2) {
+    transform: translate(0px, -20px);
+    scale: 1.04;
+    opacity: 0.4;
+}
+.skills-section .skills .skill-group ul li:hover a span:nth-child(1) {
+    opacity: 0.2;
+}
+
+.skills-section .skills .skill-group ul li a span p {
+    position: absolute;
+    top: 120%;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: var(--item-text-size);
+    text-align: center;
+    transition: 0.5s;
+    -webkit-text-stroke: 0.5px black
+}
+.skills-section .skills .skill-group ul li:hover a span p {
+    position: absolute;
+    font-size: calc(var(--item-text-size) * 2);
+    text-align: center;
+    transition: 0.5s;
+}
+
+.skills-section .skills .skill-group ul li a span i.image-icon  {
+    display: flex;
+    align-items: center;
+}
+
+.skills-section .skills .skill-group ul li a span i img {
+    width: var(--icon-img-size);
+    height: var(--icon-img-size);
+    object-fit: cover;
 }
