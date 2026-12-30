@@ -7,6 +7,7 @@ let initialStart = 1;
 const topSide = document.querySelector(".top-side");
 const bottomSide = document.querySelector(".bottom-side");
 const skillsSection = document.querySelector(".skills-section");
+const contactSection = document.querySelector(".contact-section");
 const startPercent = 20; 
 
 firstCube.addEventListener("click", () => {
@@ -25,6 +26,7 @@ firstCube.addEventListener("click", () => {
     topSide.classList.remove("set-opacity");
     bottomSide.classList.remove("set-opacity");
     skillsSection.classList.remove("set-opacity");
+    contactSection.classList.remove("set-opacity");
 });
 
 for (let i = 1; i < cubeAreas.length; i++) {
@@ -58,6 +60,9 @@ for (let i = 1; i < cubeAreas.length; i++) {
                 break;
             case 3:
                 skillsSection.classList.toggle("set-opacity");
+                break;
+            case 4:
+                contactSection.classList.toggle("set-opacity");
                 break;
         }
         

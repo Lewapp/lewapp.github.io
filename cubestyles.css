@@ -155,7 +155,7 @@ body {
     transform: translate3d(0, 190px, calc(var(--size) / 2 + 100px));
     animation: showstart 3s ease-out 1;
     transition: 
-        opacity 1s ease
+        opacity 1s ease,
         top 0.8s ease;
 }
 @media (max-width: 800px) {
@@ -198,6 +198,7 @@ body {
 
 .background .cube:hover ~ .labels .cube-start {
     opacity: 0%;
+    transition: opacity 0.5s ease;
 }
 
 /* DIV */
@@ -743,4 +744,129 @@ body {
     width: var(--icon-img-size);
     height: var(--icon-img-size);
     object-fit: cover;
+}
+
+
+/* Contact */
+.contact-section {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 50vh;
+
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s ease;
+
+    color: rgb(0, 0, 0);
+    font-size: 4rem;
+}
+
+.contact-section.set-opacity {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.contact-section .contact-boxes {
+    position: absolute;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 90%;
+    top: 10%;
+}
+
+.contact-section .contact-boxes ul {
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    width: 100%;
+    gap: 20px;
+
+    /* Remove the browser's default list spacing */
+    margin: 0;
+    padding: 0;
+}
+
+.contact-section .contact-boxes ul li {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    list-style: none;
+
+    text-shadow:
+        0 0 5px var(--colour),
+        0 0 12px var(--colour),
+        0 0 24px var(--colour);
+    box-shadow: 0 0 5px 0 rgba(255, 255, 255, 0.5);
+    border-radius: 30%;
+    position: relative;
+    overflow: hidden;
+    padding: 30px;
+
+    transition: height 0.5s ease, box-shadow 0.5s ease, color 0.5s ease;
+}
+.contact-section .contact-boxes ul li:hover {
+    box-shadow:
+        0 0 6px var(--colour),
+        0 0 18px var(--colour),
+        inset 0 0 8px var(--colour);
+    color: black;
+}
+
+.contact-section .contact-boxes ul li::before {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    background-color: var(--colour);
+    width: 100%;
+    height: 0%;
+    z-index: -1;
+    transition: height 0.5s ease;
+}
+.contact-section .contact-boxes ul li:hover::before {
+    height: 100%;
+}
+
+.contact-section .contact-boxes ul li a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.contact-section .contact-boxes ul li a i {
+    display: block;
+    line-height: 1;
+}
+
+.contact-section .info-area {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    width: 100%;
+    transform: translate(-50%, -50%);
+    font-size: 0.7rem;
+    color: rgba(255, 255, 255, 0.436);
+    text-align: center;
+    padding: 10px;
+}
+
+@media (max-width: 500px) {
+
+    .contact-section .contact-boxes ul {
+        flex-direction: column;
+        justify-content: space-evenly;
+        height: 100%;
+    }
+
+    .contact-section .info-area {
+        top: 120%;
+    }
+
+    .contact-section .info-area {
+        font-size: 0.5rem;
+    }
+
 }
