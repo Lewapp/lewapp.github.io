@@ -161,7 +161,7 @@ body {
 @media (max-width: 800px) {
     .background .labels .cube-start {
         font-size: 12px;
-        transform: translate3d(0, 130px, calc(var(--size) / 2 + 100px));
+        transform: translate3d(0, 80px, calc(var(--size) / 2 + 100px));
         animation: showstartsmall 3s ease-out 1;
     }
     @keyframes showstartsmall {
@@ -175,7 +175,7 @@ body {
         }
 
         100% {
-            transform: translate3d(0, 130px, calc(var(--size) / 2 + 100px));
+            transform: translate3d(0, 80px, calc(var(--size) / 2 + 100px));
             opacity: 100%;
         }
     }
@@ -616,8 +616,6 @@ body {
         --icon-img-size: 34px;
         --icon-txt-size: 30px;
         --item-text-size: 0.45rem;
-
-        margin-top: 7vh;
     }
 }
 
@@ -706,7 +704,7 @@ body {
 .skills-section .skills .skill-group ul li:hover a span:nth-child(3) {
     transform: translate(0px, -30px);
     scale: 1.16;
-    opacity: 1;
+    opacity: 0.9;
 }
 .skills-section .skills .skill-group ul li:hover a span:nth-child(2) {
     transform: translate(0px, -15px);
