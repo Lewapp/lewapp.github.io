@@ -747,8 +747,8 @@ body {
 }
 
 
-/* Contact */
-.contact-section {
+/* Connect */
+.connect-section {
     position: fixed;
     top: 0;
     left: 0;
@@ -763,12 +763,12 @@ body {
     font-size: 4rem;
 }
 
-.contact-section.set-opacity {
+.connect-section.set-opacity {
     opacity: 1;
     pointer-events: auto;
 }
 
-.contact-section .contact-boxes {
+.connect-section .connect-boxes {
     position: absolute;
     display: flex;
     justify-content: center;
@@ -778,19 +778,17 @@ body {
     top: 10%;
 }
 
-.contact-section .contact-boxes ul {
+.connect-section .connect-boxes ul {
     display: flex;
     justify-content: space-evenly;
     align-items: center;
     width: 100%;
     gap: 20px;
-
-    /* Remove the browser's default list spacing */
     margin: 0;
     padding: 0;
 }
 
-.contact-section .contact-boxes ul li {
+.connect-section .connect-boxes ul li {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -808,7 +806,7 @@ body {
 
     transition: height 0.5s ease, box-shadow 0.5s ease, color 0.5s ease;
 }
-.contact-section .contact-boxes ul li:hover {
+.connect-section .connect-boxes ul li:hover {
     box-shadow:
         0 0 6px var(--colour),
         0 0 18px var(--colour),
@@ -816,7 +814,7 @@ body {
     color: black;
 }
 
-.contact-section .contact-boxes ul li::before {
+.connect-section .connect-boxes ul li::before {
     content: "";
     position: absolute;
     bottom: 0;
@@ -827,21 +825,21 @@ body {
     z-index: -1;
     transition: height 0.5s ease;
 }
-.contact-section .contact-boxes ul li:hover::before {
+.connect-section .connect-boxes ul li:hover::before {
     height: 100%;
 }
 
-.contact-section .contact-boxes ul li a {
+.connect-section .connect-boxes ul li a {
     text-decoration: none;
     color: inherit;
 }
 
-.contact-section .contact-boxes ul li a i {
+.connect-section .connect-boxes ul li a i {
     display: block;
     line-height: 1;
 }
 
-.contact-section .info-area {
+.connect-section .info-area {
     position: absolute;
     top: 100%;
     left: 50%;
@@ -855,17 +853,17 @@ body {
 
 @media (max-width: 500px) {
 
-    .contact-section .contact-boxes ul {
+    .connect-section .connect-boxes ul {
         flex-direction: column;
         justify-content: space-evenly;
         height: 100%;
     }
 
-    .contact-section .info-area {
+    .connect-section .info-area {
         top: 120%;
     }
 
-    .contact-section .info-area {
+    .connect-section .info-area {
         font-size: 0.5rem;
     }
 
